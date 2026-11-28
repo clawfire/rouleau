@@ -32,6 +32,7 @@ export const MODULES = [
   part('bujo'),
   part('focus'),
   part('colis'),
+  part('carton'),
   part('qr'),
   part('badge'),
   part('photo'),
