@@ -16,6 +16,7 @@ import '@awesome.me/webawesome-pro/dist/components/spinner/spinner.js';
 import '@awesome.me/webawesome-pro/dist/components/input/input.js';
 import '@awesome.me/webawesome-pro/dist/components/textarea/textarea.js';
 import '@awesome.me/webawesome-pro/dist/components/slider/slider.js';
+import '@awesome.me/webawesome-pro/dist/components/number-input/number-input.js';
 import '@awesome.me/webawesome-pro/dist/components/date-input/date-input.js';
 import '@awesome.me/webawesome-pro/dist/components/switch/switch.js';
 import '@awesome.me/webawesome-pro/dist/components/checkbox/checkbox.js';
@@ -384,6 +385,17 @@ function setStatus(message, variant = 'neutral') {
 
 /* ---------- Actions ---------- */
 
+/** After a successful print or export: let the module move on (next box number…), then the coffee. */
+function afterPrint() {
+  if (state.module.afterPrint) {
+    state.module.afterPrint(state.values);
+    persist(state.module, state.values);
+    renderModuleControls();
+    liveRender();
+  }
+  offerCoffee();
+}
+
 const fileName = () => {
   const d = new Date();
   const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
@@ -393,13 +405,13 @@ const fileName = () => {
 $('#btn-png').addEventListener('click', async () => {
   if (!state.bitmap) return;
   await downloadPNG(state.bitmap, fileName());
-  offerCoffee();
+  afterPrint();
 });
 
 $('#btn-system').addEventListener('click', async () => {
   if (!state.bitmap) return;
   await systemPrint(state.bitmap);
-  offerCoffee();
+  afterPrint();
 });
 
 $('#btn-ble').addEventListener('click', async (e) => {
@@ -415,7 +427,7 @@ $('#btn-ble').addEventListener('click', async (e) => {
     });
     const battery = printer.battery != null ? ` · batterie ${printer.battery} %` : '';
     setStatus(`Imprimé${battery}`, 'success');
-    offerCoffee();
+    afterPrint();
   } catch (err) {
     if (err?.name === 'NotFoundError') setStatus('Aucune T02 sélectionnée.', 'neutral');
     else setStatus(err.message ?? String(err), 'danger');
