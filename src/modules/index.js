@@ -35,6 +35,7 @@ export const MODULES = [
   part('ideas'),
   part('colis'),
   part('carton'),
+  part('meuble'),
   part('qr'),
   part('badge'),
   part('photo'),
