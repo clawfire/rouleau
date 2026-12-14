@@ -19,6 +19,7 @@ export default {
   label: 'Étiquette meuble',
   icon: 'couch',
   description: 'Une étiquette de destination à coller sur les meubles : la pièce en grand avec son pictogramme, et une précision (étage, mur, nom du meuble) pour guider les déménageurs.',
+  group: 'moving',
   composable: false,
   footer: false,
 

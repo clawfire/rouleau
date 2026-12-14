@@ -18,6 +18,7 @@ export default {
   label: 'Étiquette carton',
   icon: 'box-open',
   description: 'Une étiquette pour les cartons de déménagement : numéro géant, pièce avec son pictogramme, contenu et mention fragile. Le numéro passe au suivant après chaque impression.',
+  group: 'moving',
   composable: false,
   footer: false,
 

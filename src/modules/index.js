@@ -19,6 +19,7 @@
  * (QR, sideways badges, dev tools) keep a plain `build`.
  *   panel?(container, { values, onChange })  replaces the generic controls (the morning ticket's composer)
  *   group?: 'tasks'   task tickets (Basecamp ideas, GitHub / Jira soon) in their own collapsed section
+ *   group?: 'moving'  moving-day labels (box, furniture destination) in their own collapsed section
  *   group?: 'bricks'  small building blocks (weather, agenda…) in their own collapsed section of the menu
  */
 import { footer } from './footer.js';
