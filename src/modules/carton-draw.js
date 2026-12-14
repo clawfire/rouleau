@@ -9,8 +9,8 @@
 import { draw } from '../engine/blocks.js';
 import { PRINT_WIDTH } from '../engine/constants.js';
 
-const TITLE = 'Archivo Black';
-const BODY = 'Atkinson Hyperlegible';
+export const TITLE = 'Archivo Black';
+export const BODY = 'Atkinson Hyperlegible';
 const MONO = 'Departure Mono';
 
 const NUMBER_SIZE = 240; // 22 x 11: Departure Mono is a pixel font, keep multiples of its 11 px grid
@@ -36,20 +36,20 @@ export const ROOMS = [
 
 export const roomIcon = (id) => ROOMS.find((r) => r.id === id) ?? null;
 
-const PAD_X = 14;
-const GAP = 14;
+export const PAD_X = 14;
+export const GAP = 14;
 
 /** « 07 » from whatever was typed or counted: 1 to 99, zero padded. */
 export const pad = (n) => String(Math.min(99, Math.max(0, Math.round(Number(n)) || 0))).padStart(2, '0');
 
-function setFont(ctx, weight, size, family, spacing = 0) {
+export function setFont(ctx, weight, size, family, spacing = 0) {
   ctx.font = `${weight} ${size}px "${family}"`;
   ctx.textBaseline = 'alphabetic';
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`;
 }
 
 /** Greedy word wrap on the current font; words wider than a line are broken. */
-function wrap(ctx, s, max) {
+export function wrap(ctx, s, max) {
   const lines = [];
   let line = '';
   for (const word of s.split(/\s+/).filter(Boolean)) {
@@ -72,12 +72,12 @@ function wrap(ctx, s, max) {
   return lines;
 }
 
-const band = (ctx, y, h) => {
+export const band = (ctx, y, h) => {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, y, PRINT_WIDTH, h);
 };
 
-function icon(ctx, path, x, y, size, color) {
+export function icon(ctx, path, x, y, size, color) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(size / 48, size / 48);

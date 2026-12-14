@@ -105,6 +105,7 @@ function navItem(m) {
 /** Collapsed sections of the menu, for modules flagged with a `group`. */
 const NAV_GROUPS = {
   tasks: { label: 'Tickets de tâches', icon: 'list-check' },
+  moving: { label: 'Déménagement', icon: 'truck-moving' },
   bricks: { label: 'Briques du ticket du matin', icon: 'cubes' },
   dev: { label: 'Développeurs', icon: 'code' },
 };
@@ -139,6 +140,7 @@ function renderNav() {
   nav.replaceChildren(
     ...MODULES.filter((m) => !m.group).map(navItem),
     navGroup('tasks', inGroup('tasks')),
+    navGroup('moving', inGroup('moving')),
     navGroup('bricks', inGroup('bricks')),
     sep,
     ...PAGES.map(navItem),
