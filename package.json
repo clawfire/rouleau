@@ -12,7 +12,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "vite": "^8.3.5"
+    "vite": "^8.3.7"
   },
   "dependencies": {
     "@awesome.me/webawesome-pro": "^3.14.0",
